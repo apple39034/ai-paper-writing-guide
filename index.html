@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI对话式学术论文撰写指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #FAFAF8;
+  --bg-card: #FFFFFF;
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a4a5a;
+  --text-muted: #7a7a8a;
+  --accent: #16697a;
+  --accent-light: #1a7d91;
+  --accent-bg: #f0f7f4;
+  --gold: #B8860B;
+  --gold-light: #d4a017;
+  --border: #e8e8e4;
+  --border-light: #f0f0ec;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+  --sidebar-w: 280px;
+  --serif: 'Noto Serif SC', 'Songti SC', serif;
+  --sans: 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --playfair: 'Playfair Display', Georgia, serif;
+  --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(22, 105, 122, 0.15);
+  color: var(--text-primary);
+}
+
+/* ═══════════════════════════════════════════════
+   SIDEBAR NAVIGATION
+   ═══════════════════════════════════════════════ */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: #FFFFFF;
+  border-right: 1px solid var(--border);
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 2rem 0;
+  transition: transform var(--transition);
+}
+
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+.sidebar-brand {
+  padding: 0 1.5rem 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 1rem;
+}
+
+.sidebar-brand .logo-mark {
+  font-family: var(--playfair);
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.sidebar-brand .logo-title {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.sidebar-nav { list-style: none; padding: 0 0.75rem; }
+
+.sidebar-nav li { margin-bottom: 1px; }
+
+.sidebar-nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+  border-radius: 6px;
+  transition: all var(--transition);
+  line-height: 1.5;
+}
+
+.sidebar-nav a .nav-num {
+  font-family: var(--playfair);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  opacity: 0.6;
+  min-width: 1.2rem;
+  transition: all var(--transition);
+}
+
+.sidebar-nav a:hover {
+  color: var(--text-primary);
+  background: var(--accent-bg);
+}
+
+.sidebar-nav a:hover .nav-num {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.sidebar-nav a.active {
+  color: var(--accent);
+  background: var(--accent-bg);
+  font-weight: 500;
+}
+
+.sidebar-nav a.active .nav-num {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.sidebar-nav .nav-divider {
+  height: 1px;
+  background: var(--border-light);
+  margin: 0.75rem 0.75rem;
+}
+
+/* Mobile hamburger */
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1100;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: var(--bg-card);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: all var(--transition);
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+/* ═══════════════════════════════════════════════
+   MAIN CONTENT
+   ═══════════════════════════════════════════════ */
+.main {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  padding: 8rem 4rem 6rem;
+  background: linear-gradient(165deg, #FAFAF8 0%, #f4f1eb 40%, #eef5f3 100%);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(22,105,122,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  left: 10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(184,134,11,0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: var(--playfair);
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--text-primary);
+  max-width: 700px;
+  margin-bottom: 1.25rem;
+}
+
+.hero-subtitle {
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.hero-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-meta-item .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.hero-decoration {
+  position: absolute;
+  right: 4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.04;
+  font-family: var(--playfair);
+  font-size: 18rem;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--accent);
+  user-select: none;
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* ═══════════════════════════════════════════════
+   CHAPTER / SECTION LAYOUT
+   ═══════════════════════════════════════════════ */
+.chapter {
+  padding: 5rem 4rem;
+  border-bottom: 1px solid var(--border-light);
+  position: relative;
+}
+
+.chapter:last-of-type { border-bottom: none; }
+
+.chapter-inner {
+  max-width: 780px;
+}
+
+.chapter-label {
+  font-family: var(--playfair);
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.chapter-label::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+
+.chapter-title {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  line-height: 1.35;
+}
+
+.chapter p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+  line-height: 1.9;
+}
+
+.chapter p strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION HEADINGS (h3)
+   ═══════════════════════════════════════════════ */
+h3.section-heading {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* ═══════════════════════════════════════════════
+   PRINCIPLES / CARDS
+   ═══════════════════════════════════════════════ */
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+.principle-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.principle-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.principle-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.principle-card:hover::before { opacity: 1; }
+
+.principle-num {
+  font-family: var(--playfair);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0.15;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.principle-card h4 {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.principle-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   COMPARISON TABLE
+   ═══════════════════════════════════════════════ */
+.comparison-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 2.5rem 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.comparison-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.comparison-header div {
+  padding: 1rem 1.5rem;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.comparison-header .trad {
+  background: #faf5ee;
+  color: var(--gold);
+  border-bottom: 2px solid var(--gold);
+}
+
+.comparison-header .ai {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+.comparison-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.comparison-body .cell {
+  padding: 0.85rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-light);
+  line-height: 1.6;
+}
+
+.comparison-body .cell:nth-child(odd) {
+  border-right: 1px solid var(--border-light);
+}
+
+.comparison-body .cell:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
+/* ═══════════════════════════════════════════════
+   PROMPT CARDS
+   ═══════════════════════════════════════════════ */
+.prompt-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  margin: 2rem 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+
+.prompt-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.prompt-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, var(--accent-bg), #f8faf9);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.prompt-card-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.prompt-badge {
+  font-family: var(--playfair);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(22,105,122,0.08);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.prompt-card-title {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.copy-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  color: var(--accent);
+  background: rgba(22,105,122,0.06);
+  border: 1px solid rgba(22,105,122,0.15);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.copy-btn:hover {
+  background: rgba(22,105,122,0.12);
+  border-color: rgba(22,105,122,0.25);
+}
+
+.copy-btn.copied {
+  color: #2d8659;
+  background: rgba(45,134,89,0.08);
+  border-color: rgba(45,134,89,0.2);
+}
+
+.copy-btn svg { width: 14px; height: 14px; }
+
+.prompt-card-body {
+  padding: 1.5rem;
+}
+
+.prompt-text {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  background: #fafcfb;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 1.25rem;
+  position: relative;
+}
+
+.prompt-text::before {
+  content: '\201C';
+  font-family: var(--playfair);
+  font-size: 3rem;
+  color: var(--accent);
+  opacity: 0.1;
+  position: absolute;
+  top: 0.2rem;
+  left: 0.6rem;
+  line-height: 1;
+}
+
+/* ═══════════════════════════════════════════════
+   TIPS / STRATEGIES BOX
+   ═══════════════════════════════════════════════ */
+.tips-box {
+  background: linear-gradient(135deg, #fdf8ef, #fefcf7);
+  border: 1px solid rgba(184,134,11,0.15);
+  border-radius: 12px;
+  padding: 1.75rem;
+  margin: 2rem 0;
+}
+
+.tips-box h4 {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tips-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.tips-box li {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  padding: 0.35rem 0;
+  padding-left: 1.2rem;
+  position: relative;
+  line-height: 1.7;
+}
+
+.tips-box li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════════════
+   APPENDIX TABLE
+   ═══════════════════════════════════════════════ */
+.appendix-table-wrapper {
+  overflow-x: auto;
+  margin: 2rem 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.appendix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  background: var(--bg-card);
+}
+
+.appendix-table thead th {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 2px solid rgba(22,105,122,0.15);
+  white-space: nowrap;
+}
+
+.appendix-table tbody td {
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.appendix-table tbody tr:last-child td { border-bottom: none; }
+
+.appendix-table tbody tr:hover td {
+  background: #fafcfb;
+}
+
+.appendix-table .chapter-col {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════ */
+.footer {
+  padding: 3rem 4rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  background: #f7f7f5;
+}
+
+.footer-decoration {
+  font-family: var(--playfair);
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.5;
+  margin-bottom: 0.75rem;
+}
+
+.footer p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLL ANIMATIONS
+   ═══════════════════════════════════════════════ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .hero-decoration { display: none; }
+  .chapter { padding: 4rem 3rem; }
+  .hero { padding: 6rem 3rem 4rem; }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar-overlay.open {
+    display: block;
+    opacity: 1;
+  }
+
+  .menu-toggle { display: flex; }
+
+  .main { margin-left: 0; }
+
+  .hero { padding: 5rem 2rem 3.5rem; }
+  .chapter { padding: 3rem 2rem; }
+  .footer { padding: 2.5rem 2rem; }
+
+  .principles-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .comparison-header div,
+  .comparison-body .cell {
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-title { font-size: 1.6rem; }
+  .hero-meta { flex-direction: column; gap: 0.5rem; }
+  .chapter-title { font-size: 1.4rem; }
+  .prompt-card-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}
+
+/* ═══════════════════════════════════════════════
+   PRINT STYLES
+   ═══════════════════════════════════════════════ */
+@media print {
+  .sidebar, .menu-toggle, .sidebar-overlay, .copy-btn { display: none !important; }
+  .main { margin-left: 0; }
+  .hero { padding: 2rem 0; background: none; }
+  .chapter { padding: 1.5rem 0; page-break-inside: avoid; }
+  .prompt-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+  .principle-card { break-inside: avoid; box-shadow: none; }
+  body { font-size: 11pt; }
+  .fade-in { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ MOBILE TOGGLE ═══════════════ -->
+<button class="menu-toggle" onclick="toggleSidebar()" aria-label="打开导航">
+  <span></span><span></span><span></span>
+</button>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <span class="logo-mark">Academic Guide</span>
+    <span class="logo-title">AI对话式学术论文<br>撰写指南</span>
+  </div>
+  <ul class="sidebar-nav" id="sidebarNav">
+    <li><a href="#hero" class="active"><span class="nav-num">00</span>首页</a></li>
+    <div class="nav-divider"></div>
+    <li><a href="#ch1"><span class="nav-num">01</span>概述</a></li>
+    <li><a href="#ch2"><span class="nav-num">02</span>选题与研究设计</a></li>
+    <li><a href="#ch3"><span class="nav-num">03</span>文献综述</a></li>
+    <li><a href="#ch4"><span class="nav-num">04</span>研究方法</a></li>
+    <li><a href="#ch5"><span class="nav-num">05</span>结果呈现</a></li>
+    <li><a href="#ch6"><span class="nav-num">06</span>讨论</a></li>
+    <li><a href="#ch7"><span class="nav-num">07</span>摘要与标题优化</a></li>
+    <li><a href="#ch8"><span class="nav-num">08</span>学术润色与修改</a></li>
+    <li><a href="#ch9"><span class="nav-num">09</span>高级技巧</a></li>
+    <div class="nav-divider"></div>
+    <li><a href="#appendix"><span class="nav-num">A</span>提示词速查表</a></li>
+  </ul>
+</aside>
+
+<!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+<main class="main">
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-decoration">Ai</div>
+  <div class="hero-eyebrow">Prompt Engineering for Researchers</div>
+  <h1 class="hero-title">AI对话式互动情境下<br>高水平学术论文撰写指南</h1>
+  <p class="hero-subtitle">面向研究者的提示词工程实践手册——从选题到投稿，系统化的AI协作写作方法论</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span class="dot"></span>9个章节</div>
+    <div class="hero-meta-item"><span class="dot"></span>20+提示词模板</div>
+    <div class="hero-meta-item"><span class="dot"></span>全流程覆盖</div>
+  </div>
+</section>
+
+<!-- ═══════════════ CHAPTER 1: 概述 ═══════════════ -->
+<section class="chapter" id="ch1">
+  <div class="chapter-inner">
+    <div class="fade-in">
+      <div class="chapter-label">Chapter 01</div>
+      <h2 class="chapter-title">概述</h2>
+      <p>人工智能正在深刻重塑学术写作的范式。从传统的"独立构思—线性写作—反复修改"模式，转向<strong>"对话式构建—迭代优化—协同深化"</strong>的新范式，研究者获得了前所未有的思维外延工具。</p>
+      <p>然而，AI辅助写作的核心不在于让机器替代思考，而在于通过精心设计的<strong>提示词（Prompt）</strong>引导AI成为高质量的学术对话伙伴。提示词的质量，直接决定了AI输出的学术价值。</p>
+    </div>
+
+    <h3 class="section-heading fade-in">三大核心原则</h3>
+
+    <div class="principles-grid fade-in">
+      <div class="principle-card">
+        <div class="principle-num">01</div>
+        <h4>精确性</h4>
+        <p>提示词必须包含具体的学科背景、方法论要求和输出格式，模糊的指令只会产生泛泛的回答。</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">02</div>
+        <h4>迭代性</h4>
+        <p>优秀的学术产出来自多轮对话的渐进深化，而非一次性的完美指令。每轮对话都应在前轮基础上精进。</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">03</div>
+        <h4>结构化</h4>
+        <p>提示词应具备清晰的逻辑结构——角色设定、任务描述、约束条件、输出格式，缺一不可。</p>
+      </div>
+    </div>
+
+    <h3 class="section-heading fade-in">范式对比</h3>
+
+    <div class="comparison-card fade-in">
+      <div class="comparison-header">
+        <div class="trad">传统写作模式</div>
+        <div class="ai">AI对话式写作模式</div>
+      </div>
+      <div class="comparison-body">
+        <div class="cell">独立构思，依赖个人知识储备</div>
+        <div class="cell">对话式头脑风暴，拓展思维边界</div>
+        <div class="cell">线性写作，从头到尾顺序推进</div>
+        <div class="cell">模块化构建，各部分独立迭代优化</div>
+        <div class="cell">反复自我修改，视角单一</div>
+        <div class="cell">多角色模拟审阅，多视角反馈</div>
+        <div class="cell">文献综述依赖手动梳理</div>
+        <div class="cell">AI辅助结构化分析与逻辑编排</div>
+        <div class="cell">格式调整耗时费力</div>
+        <div class="cell">规范化输出，一次到位</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CHAPTER 2: 选题与研究设计 ═══════════════ -->
+<section class="chapter" id="ch2">
+  <div class="chapter-inner">
+    <div class="fade-in">
+      <div class="chapter-label">Chapter 02</div>
+      <h2 class="chapter-title">选题与研究设计</h2>
+      <p>选题是学术论文的起点，也是决定论文价值天花板的关键步骤。AI可以帮助研究者系统性地扫描研究前沿、评估选题可行性、并设计严密的研究框架。以下提示词模板经过反复验证，能有效激发高质量的AI输出。</p>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 1</span>
+          <span class="prompt-card-title">选题筛选与评估</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="我是[学科领域]的研究者，目前关注[研究方向]。请基于以下条件帮我筛选和评估研究选题：(1) 近5年该领域的研究热点与空白；(2) 选题的理论贡献与实践意义；(3) 数据可获取性和研究可行性。请以表格形式呈现3-5个候选选题，并标注每个选题的创新点、潜在困难和推荐指数（1-5星）。">我是[学科领域]的研究者，目前关注[研究方向]。请基于以下条件帮我筛选和评估研究选题：(1) 近5年该领域的研究热点与空白；(2) 选题的理论贡献与实践意义；(3) 数据可获取性和研究可行性。请以表格形式呈现3-5个候选选题，并标注每个选题的创新点、潜在困难和推荐指数（1-5星）。</div>
+      </div>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 2</span>
+          <span class="prompt-card-title">研究框架设计</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="请担任研究方法学顾问。我的研究问题是[具体问题]，目标人群是[对象]，预计样本量[N]。请为我设计研究框架，包括：研究类型选择（实验/观察/混合）、变量操作化定义、对照组设置、混杂因素控制策略。请用流程图形式呈现研究设计的逻辑链条。">请担任研究方法学顾问。我的研究问题是[具体问题]，目标人群是[对象]，预计样本量[N]。请为我设计研究框架，包括：研究类型选择（实验/观察/混合）、变量操作化定义、对照组设置、混杂因素控制策略。请用流程图形式呈现研究设计的逻辑链条。</div>
+      </div>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 3</span>
+          <span class="prompt-card-title">选题学术价值评估</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="我计划开展一项关于[主题]的研究。请从以下三个维度评估这个选题的学术价值：(1) 理论空白：目前文献中哪些关键问题尚未解决？(2) 方法论创新：相比现有研究，我可以在方法上做出哪些突破？(3) 影响力预测：该研究成果的潜在引用价值和应用前景如何？">我计划开展一项关于[主题]的研究。请从以下三个维度评估这个选题的学术价值：(1) 理论空白：目前文献中哪些关键问题尚未解决？(2) 方法论创新：相比现有研究，我可以在方法上做出哪些突破？(3) 影响力预测：该研究成果的潜在引用价值和应用前景如何？</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CHAPTER 3: 文献综述 ═══════════════ -->
+<section class="chapter" id="ch3">
+  <div class="chapter-inner">
+    <div class="fade-in">
+      <div class="chapter-label">Chapter 03</div>
+      <h2 class="chapter-title">文献综述</h2>
+      <p>文献综述不是文献的简单堆砌，而是对研究领域<strong>知识脉络的批判性重构</strong>。AI可以帮助研究者高效梳理文献结构、识别研究空白、并以学术规范的方式组织综述段落。</p>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 1</span>
+          <span class="prompt-card-title">系统性文献梳理</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="请以系统综述的标准帮我梳理[研究主题]的文献脉络。要求：(1) 按时间线梳理该领域的3-4个发展阶段及标志性成果；(2) 识别当前主流的2-3个理论框架，并比较其适用边界；(3) 明确指出现有研究的3个关键空白(research gaps)，说明为什么这些空白值得填补；(4) 用'漏斗式'结构组织，从宏观背景逐步聚焦到我的具体研究问题。">请以系统综述的标准帮我梳理[研究主题]的文献脉络。要求：(1) 按时间线梳理该领域的3-4个发展阶段及标志性成果；(2) 识别当前主流的2-3个理论框架，并比较其适用边界；(3) 明确指出现有研究的3个关键空白(research gaps)，说明为什么这些空白值得填补；(4) 用"漏斗式"结构组织，从宏观背景逐步聚焦到我的具体研究问题。</div>
+      </div>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 2</span>
+          <span class="prompt-card-title">文献分类矩阵</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="以下是我收集的[N]篇核心文献的摘要[粘贴摘要]。请帮我完成以下分析任务：(1) 将这些文献按研究主题/方法/结论进行分类矩阵(concept matrix)；(2) 识别文献之间的争议点和共识；(3) 找出方法论上的共同局限；(4) 基于这些分析，为我的文献综述生成一个逻辑框架大纲。">以下是我收集的[N]篇核心文献的摘要[粘贴摘要]。请帮我完成以下分析任务：(1) 将这些文献按研究主题/方法/结论进行分类矩阵(concept matrix)；(2) 识别文献之间的争议点和共识；(3) 找出方法论上的共同局限；(4) 基于这些分析，为我的文献综述生成一个逻辑框架大纲。</div>
+      </div>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 3</span>
+          <span class="prompt-card-title">综述段落撰写</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="请帮我撰写文献综述中关于[具体子话题]的段落。要求：(1) 每个论点引用2-3篇文献支撑，使用'Author (Year) found that...'的句式；(2) 不要简单罗列文献，而是通过主题句(topic sentence)统领每段；(3) 在段末添加批判性评价，指出该组文献的局限；(4) 确保段与段之间有过渡句(transition)衔接。注意：所有引用必须来自我提供的文献列表，不得虚构。">请帮我撰写文献综述中关于[具体子话题]的段落。要求：(1) 每个论点引用2-3篇文献支撑，使用"Author (Year) found that..."的句式；(2) 不要简单罗列文献，而是通过主题句(topic sentence)统领每段；(3) 在段末添加批判性评价，指出该组文献的局限；(4) 确保段与段之间有过渡句(transition)衔接。注意：所有引用必须来自我提供的文献列表，不得虚构。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CHAPTER 4: 研究方法 ═══════════════ -->
+<section class="chapter" id="ch4">
+  <div class="chapter-inner">
+    <div class="fade-in">
+      <div class="chapter-label">Chapter 04</div>
+      <h2 class="chapter-title">研究方法</h2>
+      <p>方法部分是论文可复现性（reproducibility）的基石。AI可以帮助研究者按照目标期刊的规范，系统而详尽地撰写方法学部分，确保不遗漏关键信息。</p>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 1</span>
+          <span class="prompt-card-title">方法部分撰写</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="请帮我撰写研究方法部分。研究设计为[类型]，具体信息如下：[粘贴研究方案要点]。要求按照以下结构撰写：(1) 研究设计与理由；(2) 参与者/样本（纳入排除标准、抽样方法、样本量论证）；(3) 数据收集（工具、程序、质量控制）；(4) 数据分析（统计方法选择的理由、软件版本）；(5) 伦理考量。每个子部分需要足够的细节以确保研究可复现(reproducibility)。">请帮我撰写研究方法部分。研究设计为[类型]，具体信息如下：[粘贴研究方案要点]。要求按照以下结构撰写：(1) 研究设计与理由；(2) 参与者/样本（纳入排除标准、抽样方法、样本量论证）；(3) 数据收集（工具、程序、质量控制）；(4) 数据分析（统计方法选择的理由、软件版本）；(5) 伦理考量。每个子部分需要足够的细节以确保研究可复现(reproducibility)。</div>
+      </div>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 2</span>
+          <span class="prompt-card-title">统计分析撰写</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="我使用了[统计方法]分析数据。请帮我撰写统计分析部分，需要包含：(1) 选择该方法的理论依据；(2) 前提假设检验（正态性、方差齐性等）；(3) 模型构建步骤；(4) 效应量报告标准；(5) 多重比较校正方法。请确保符合APA第7版的统计报告规范。">我使用了[统计方法]分析数据。请帮我撰写统计分析部分，需要包含：(1) 选择该方法的理论依据；(2) 前提假设检验（正态性、方差齐性等）；(3) 模型构建步骤；(4) 效应量报告标准；(5) 多重比较校正方法。请确保符合APA第7版的统计报告规范。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CHAPTER 5: 结果呈现 ═══════════════ -->
+<section class="chapter" id="ch5">
+  <div class="chapter-inner">
+    <div class="fade-in">
+      <div class="chapter-label">Chapter 05</div>
+      <h2 class="chapter-title">结果呈现</h2>
+      <p>结果部分要求客观、精确、规范。AI可以帮助研究者按照APA等格式规范，将原始统计输出转化为清晰专业的学术表述，并优化表格和图表设计。</p>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 1</span>
+          <span class="prompt-card-title">结果撰写</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="以下是我的统计分析结果[粘贴数据/输出]。请帮我按以下结构撰写结果部分：(1) 描述性统计概览（人口学特征表）；(2) 按研究假设的逻辑顺序报告每个分析结果；(3) 每个结果包含：效应方向→统计量→p值→效应量→置信区间；(4) 客观描述，不做因果推断或与文献对比。请严格遵循APA格式。">以下是我的统计分析结果[粘贴数据/输出]。请帮我按以下结构撰写结果部分：(1) 描述性统计概览（人口学特征表）；(2) 按研究假设的逻辑顺序报告每个分析结果；(3) 每个结果包含：效应方向→统计量→p值→效应量→置信区间；(4) 客观描述，不做因果推断或与文献对比。请严格遵循APA格式。</div>
+      </div>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 2</span>
+          <span class="prompt-card-title">表格优化</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="请帮我优化以下结果部分的表格设计[粘贴草稿表格]。要求：(1) 检查表格标题是否自含(self-explanatory)；(2) 确认是否包含所有必要的统计量；(3) 建议合并或拆分表格以提高可读性；(4) 按照目标期刊[期刊名]的表格格式规范调整。">请帮我优化以下结果部分的表格设计[粘贴草稿表格]。要求：(1) 检查表格标题是否自含(self-explanatory)；(2) 确认是否包含所有必要的统计量；(3) 建议合并或拆分表格以提高可读性；(4) 按照目标期刊[期刊名]的表格格式规范调整。</div>
+      </div>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 3</span>
+          <span class="prompt-card-title">数据可视化</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="我有以下数据需要可视化[粘贴数据]。请建议最合适的图表类型，并说明理由。要求考虑：(1) 数据类型与变量关系；(2) 目标期刊的图表偏好；(3) 色盲友好的配色方案；(4) 图表标注的完整性（轴标签、图例、误差线）。请同时提供可用于R/Python的绘图代码框架。">我有以下数据需要可视化[粘贴数据]。请建议最合适的图表类型，并说明理由。要求考虑：(1) 数据类型与变量关系；(2) 目标期刊的图表偏好；(3) 色盲友好的配色方案；(4) 图表标注的完整性（轴标签、图例、误差线）。请同时提供可用于R/Python的绘图代码框架。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CHAPTER 6: 讨论 ═══════════════ -->
+<section class="chapter" id="ch6">
+  <div class="chapter-inner">
+    <div class="fade-in">
+      <div class="chapter-label">Chapter 06</div>
+      <h2 class="chapter-title">讨论</h2>
+      <p>讨论部分是论文的智识高地——在这里，研究者需要将发现置于更广阔的学术语境中进行<strong>解释、对比和理论升华</strong>。AI可以帮助构建严密的讨论逻辑，特别是处理与既有文献矛盾的发现。</p>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 1</span>
+          <span class="prompt-card-title">讨论撰写</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="以下是我的研究结果摘要[粘贴]和文献综述要点[粘贴]。请帮我撰写讨论部分，采用'倒三角'结构：(1) 开头段：重申主要发现（不重复结果部分的数据）；(2) 核心段落（每个主要发现一段）：解释发现→与文献对比→理论解释→实际意义；(3) 局限性段落：诚实但不自我贬低，每个局限配一个缓解说明；(4) 未来研究方向：具体可操作，而非泛泛而谈。">以下是我的研究结果摘要[粘贴]和文献综述要点[粘贴]。请帮我撰写讨论部分，采用"倒三角"结构：(1) 开头段：重申主要发现（不重复结果部分的数据）；(2) 核心段落（每个主要发现一段）：解释发现→与文献对比→理论解释→实际意义；(3) 局限性段落：诚实但不自我贬低，每个局限配一个缓解说明；(4) 未来研究方向：具体可操作，而非泛泛而谈。</div>
+      </div>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 2</span>
+          <span class="prompt-card-title">矛盾发现讨论</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="我的研究发现了一个与主流文献矛盾的结果：[描述矛盾]。主流观点认为[主流观点]，但我的数据显示[你的发现]。请帮我撰写一段针对这个矛盾发现的讨论，要求：(1) 客观呈现矛盾；(2) 提出至少3个可能的解释（方法差异、样本特征、理论边界条件等）；(3) 讨论这个矛盾发现的理论意义；(4) 语气学术严谨，既不过度辩护也不轻易否定自己的发现。">我的研究发现了一个与主流文献矛盾的结果：[描述矛盾]。主流观点认为[主流观点]，但我的数据显示[你的发现]。请帮我撰写一段针对这个矛盾发现的讨论，要求：(1) 客观呈现矛盾；(2) 提出至少3个可能的解释（方法差异、样本特征、理论边界条件等）；(3) 讨论这个矛盾发现的理论意义；(4) 语气学术严谨，既不过度辩护也不轻易否定自己的发现。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CHAPTER 7: 摘要与标题优化 ═══════════════ -->
+<section class="chapter" id="ch7">
+  <div class="chapter-inner">
+    <div class="fade-in">
+      <div class="chapter-label">Chapter 07</div>
+      <h2 class="chapter-title">摘要与标题优化</h2>
+      <p>摘要和标题是论文的"门面"——编辑和审稿人首先看到的就是这两个元素。一个精准的标题和一段信息密集的摘要，可以显著提升论文的可见度和第一印象。</p>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 1</span>
+          <span class="prompt-card-title">结构化摘要</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="以下是我的完整论文草稿[粘贴或概述]。请帮我撰写结构化摘要（250词以内），包含以下要素：(1) Background：1-2句研究背景和问题；(2) Objective：明确的研究目的；(3) Methods：核心方法和样本信息；(4) Results：关键数值结果（含效应量）；(5) Conclusion：主要结论和意义。要求：信息密度高，避免模糊表述，每一句都承载独立信息。">以下是我的完整论文草稿[粘贴或概述]。请帮我撰写结构化摘要（250词以内），包含以下要素：(1) Background：1-2句研究背景和问题；(2) Objective：明确的研究目的；(3) Methods：核心方法和样本信息；(4) Results：关键数值结果（含效应量）；(5) Conclusion：主要结论和意义。要求：信息密度高，避免模糊表述，每一句都承载独立信息。</div>
+      </div>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 2</span>
+          <span class="prompt-card-title">标题生成</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="我论文的核心发现是[一句话描述]。研究对象为[对象]，使用的方法是[方法]。请帮我生成5个候选标题，并为每个标题按以下维度评分（1-5分）：(1) 信息密度：标题是否传达了核心发现；(2) 吸引力：是否能引起读者点击兴趣；(3) SEO友好度：是否包含领域关键词；(4) 简洁性：字数是否在15词以内。请推荐最优标题并说明理由。">我论文的核心发现是[一句话描述]。研究对象为[对象]，使用的方法是[方法]。请帮我生成5个候选标题，并为每个标题按以下维度评分（1-5分）：(1) 信息密度：标题是否传达了核心发现；(2) 吸引力：是否能引起读者点击兴趣；(3) SEO友好度：是否包含领域关键词；(4) 简洁性：字数是否在15词以内。请推荐最优标题并说明理由。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CHAPTER 8: 学术润色与修改 ═══════════════ -->
+<section class="chapter" id="ch8">
+  <div class="chapter-inner">
+    <div class="fade-in">
+      <div class="chapter-label">Chapter 08</div>
+      <h2 class="chapter-title">学术润色与修改</h2>
+      <p>润色不仅是语言层面的打磨，更是对论文整体学术品质的最终把关。通过AI模拟审稿人、语言编辑等不同角色，研究者可以在投稿前获得多维度的反馈。</p>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 1</span>
+          <span class="prompt-card-title">SCI审稿人视角</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="请以SCI期刊审稿人的视角审阅以下段落[粘贴段落]。请从以下维度提供审阅意见：(1) 逻辑连贯性：论证链条是否完整，有无逻辑跳跃；(2) 证据充分性：结论是否有足够的数据/文献支撑；(3) 学术规范性：术语使用、引用格式、统计报告是否规范；(4) 可改进之处：具体的修改建议，而非笼统的评价。请以审稿人报告的格式输出（Major/Minor revisions）。">请以SCI期刊审稿人的视角审阅以下段落[粘贴段落]。请从以下维度提供审阅意见：(1) 逻辑连贯性：论证链条是否完整，有无逻辑跳跃；(2) 证据充分性：结论是否有足够的数据/文献支撑；(3) 学术规范性：术语使用、引用格式、统计报告是否规范；(4) 可改进之处：具体的修改建议，而非笼统的评价。请以审稿人报告的格式输出（Major/Minor revisions）。</div>
+      </div>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 2</span>
+          <span class="prompt-card-title">英文写作检查</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="请帮我检查以下论文段落的英文学术写作质量[粘贴段落]。请从以下层面逐一检查：(1) 语法与拼写；(2) 学术语域（是否过于口语化或过于冗赘）；(3) 句式多样性（是否存在过多简单句或过长复合句）；(4) 逻辑连接词使用是否恰当；(5) 被动语态与主动语态的平衡。对每处修改，请说明原因并提供修改后的版本。">请帮我检查以下论文段落的英文学术写作质量[粘贴段落]。请从以下层面逐一检查：(1) 语法与拼写；(2) 学术语域（是否过于口语化或过于冗赘）；(3) 句式多样性（是否存在过多简单句或过长复合句）；(4) 逻辑连接词使用是否恰当；(5) 被动语态与主动语态的平衡。对每处修改，请说明原因并提供修改后的版本。</div>
+      </div>
+    </div>
+
+    <div class="prompt-card fade-in">
+      <div class="prompt-card-header">
+        <div class="prompt-card-label">
+          <span class="prompt-badge">Prompt 3</span>
+          <span class="prompt-card-title">预提交检查</span>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-card-body">
+        <div class="prompt-text" data-prompt="请对以下论文全文进行最终预提交检查[粘贴或概述]。检查清单包括：(1) 摘要与正文的一致性（数据、结论是否匹配）；(2) 所有图表是否在正文中被引用；(3) 参考文献列表与正文引用是否一一对应；(4) 统计数值的一致性（摘要、正文、表格中的同一数据是否一致）；(5) 格式规范（页眉、页码、字体、间距）。请以Checklist形式输出结果，标注✓或✗。">请对以下论文全文进行最终预提交检查[粘贴或概述]。检查清单包括：(1) 摘要与正文的一致性（数据、结论是否匹配）；(2) 所有图表是否在正文中被引用；(3) 参考文献列表与正文引用是否一一对应；(4) 统计数值的一致性（摘要、正文、表格中的同一数据是否一致）；(5) 格式规范（页眉、页码、字体、间距）。请以Checklist形式输出结果，标注Pass或Fail。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CHAPTER 9: 高级技巧 ═══════════════ -->
+<section class="chapter" id="ch9">
+  <div class="chapter-inner">
+    <div class="fade-in">
+      <div class="chapter-label">Chapter 09</div>
+      <h2 class="chapter-title">高级技巧</h2>
+      <p>掌握基础的提示词工程后，以下高级策略可以进一步提升AI协作的效率和输出质量。</p>
+    </div>
+
+    <h3 class="section-heading fade-in">多轮迭代策略</h3>
+    <div class="fade-in">
+      <p>高质量的学术输出很少来自单次对话。建议采用<strong>"三轮迭代法"</strong>：</p>
+      <div class="tips-box">
+        <h4>三轮迭代框架</h4>
+        <ul>
+          <li><strong>第一轮：框架生成</strong> — 让AI生成初始结构和草稿，重点关注内容覆盖度和逻辑架构</li>
+          <li><strong>第二轮：深度打磨</strong> — 针对第一轮输出中的薄弱环节逐段优化，补充细节，强化论证</li>
+          <li><strong>第三轮：精细校准</strong> — 关注语言表达、学术规范、格式统一，确保投稿就绪</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="section-heading fade-in">角色设定技巧</h3>
+    <div class="fade-in">
+      <p>通过为AI设定特定的学术角色，可以获得更有针对性的反馈。</p>
+      <div class="tips-box">
+        <h4>推荐角色配置</h4>
+        <ul>
+          <li><strong>严格审稿人（Reviewer 2）</strong>：用于发现论文逻辑和方法论漏洞——"请以该领域最严格的审稿人身份，找出这篇论文中所有可能被质疑的地方"</li>
+          <li><strong>期刊编辑</strong>：用于评估论文的整体价值和期刊匹配度——"作为[期刊名]的编辑，你会对这篇稿件做出什么初审决定？"</li>
+          <li><strong>学科导师</strong>：用于获得建设性的改进建议——"作为我的博士导师，请对这一章给出具体的修改建议和鼓励"</li>
+          <li><strong>统计顾问</strong>：用于验证统计方法的合理性——"作为统计方法学专家，请审查我的分析策略是否存在问题"</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="section-heading fade-in">提示词链（Prompt Chaining）</h3>
+    <div class="fade-in">
+      <p>将复杂的写作任务分解为相互关联的提示词序列，前一步的输出作为后一步的输入。</p>
+      <div class="tips-box">
+        <h4>示例：文献综述提示词链</h4>
+        <ul>
+          <li><strong>Chain 1</strong>：输入文献列表 → 输出：文献分类矩阵</li>
+          <li><strong>Chain 2</strong>：输入分类矩阵 → 输出：研究空白识别</li>
+          <li><strong>Chain 3</strong>：输入研究空白 → 输出：综述大纲</li>
+          <li><strong>Chain 4</strong>：输入综述大纲 + 原始文献 → 输出：完整综述段落</li>
+          <li><strong>Chain 5</strong>：输入综述段落 → 输出：审稿人视角反馈 → 据此修改</li>
+        </ul>
+      </div>
+
+      <div class="tips-box" style="margin-top:1.5rem;">
+        <h4>关键要点</h4>
+        <ul>
+          <li>始终保持学术诚信——AI是工具而非作者，研究者必须对内容负责</li>
+          <li>验证所有AI生成的引用和数据——AI可能产生虚构的文献引用</li>
+          <li>保留AI交互记录——部分期刊已要求披露AI使用情况</li>
+          <li>将AI输出视为初稿——最终的学术判断必须来自研究者本人</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ APPENDIX ═══════════════ -->
+<section class="chapter" id="appendix">
+  <div class="chapter-inner" style="max-width: 960px;">
+    <div class="fade-in">
+      <div class="chapter-label">Appendix</div>
+      <h2 class="chapter-title">提示词速查表</h2>
+      <p>以下表格汇总了本指南中所有提示词模板，便于快速查找和使用。</p>
+    </div>
+
+    <div class="appendix-table-wrapper fade-in">
+      <table class="appendix-table">
+        <thead>
+          <tr>
+            <th>章节</th>
+            <th>提示词名称</th>
+            <th>核心用途</th>
+            <th>关键输出</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="chapter-col" rowspan="3">02 选题与研究设计</td>
+            <td>选题筛选与评估</td>
+            <td>系统评估候选选题</td>
+            <td>选题对比表（含推荐指数）</td>
+          </tr>
+          <tr>
+            <td>研究框架设计</td>
+            <td>设计研究方案</td>
+            <td>研究流程图与变量定义</td>
+          </tr>
+          <tr>
+            <td>学术价值评估</td>
+            <td>评估选题潜力</td>
+            <td>三维度评估报告</td>
+          </tr>
+          <tr>
+            <td class="chapter-col" rowspan="3">03 文献综述</td>
+            <td>系统性文献梳理</td>
+            <td>构建文献脉络</td>
+            <td>漏斗式综述框架</td>
+          </tr>
+          <tr>
+            <td>文献分类矩阵</td>
+            <td>分析文献关系</td>
+            <td>概念矩阵与大纲</td>
+          </tr>
+          <tr>
+            <td>综述段落撰写</td>
+            <td>撰写规范综述</td>
+            <td>主题式综述段落</td>
+          </tr>
+          <tr>
+            <td class="chapter-col" rowspan="2">04 研究方法</td>
+            <td>方法部分撰写</td>
+            <td>规范撰写方法</td>
+            <td>五段式方法描述</td>
+          </tr>
+          <tr>
+            <td>统计分析撰写</td>
+            <td>撰写统计方法</td>
+            <td>APA规范统计报告</td>
+          </tr>
+          <tr>
+            <td class="chapter-col" rowspan="3">05 结果呈现</td>
+            <td>结果撰写</td>
+            <td>规范报告结果</td>
+            <td>结构化结果描述</td>
+          </tr>
+          <tr>
+            <td>表格优化</td>
+            <td>优化表格设计</td>
+            <td>规范化表格方案</td>
+          </tr>
+          <tr>
+            <td>数据可视化</td>
+            <td>选择可视化方案</td>
+            <td>图表建议与代码</td>
+          </tr>
+          <tr>
+            <td class="chapter-col" rowspan="2">06 讨论</td>
+            <td>讨论撰写</td>
+            <td>构建讨论框架</td>
+            <td>倒三角式讨论稿</td>
+          </tr>
+          <tr>
+            <td>矛盾发现讨论</td>
+            <td>处理矛盾结果</td>
+            <td>多角度解释段落</td>
+          </tr>
+          <tr>
+            <td class="chapter-col" rowspan="2">07 摘要与标题</td>
+            <td>结构化摘要</td>
+            <td>撰写规范摘要</td>
+            <td>250词结构化摘要</td>
+          </tr>
+          <tr>
+            <td>标题生成</td>
+            <td>优化论文标题</td>
+            <td>5个候选标题评分</td>
+          </tr>
+          <tr>
+            <td class="chapter-col" rowspan="3">08 学术润色</td>
+            <td>SCI审稿人视角</td>
+            <td>模拟同行评审</td>
+            <td>审稿人意见报告</td>
+          </tr>
+          <tr>
+            <td>英文写作检查</td>
+            <td>语言质量审查</td>
+            <td>逐项修改建议</td>
+          </tr>
+          <tr>
+            <td>预提交检查</td>
+            <td>投稿前质控</td>
+            <td>检查清单（Pass/Fail）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="footer-decoration">End of Guide</div>
+  <p>AI对话式互动情境下高水平学术论文撰写指南</p>
+  <p style="margin-top: 0.5rem; font-size: 0.75rem; color: #aaa;">2026 &middot; 面向研究者的提示词工程实践手册</p>
+</footer>
+
+</main>
+
+<!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+<script>
+(function() {
+  'use strict';
+
+  // ── Sidebar toggle (mobile) ──
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.querySelector('.sidebar-overlay');
+
+  window.toggleSidebar = function() {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+    document.body.style.overflow = sidebar.classList.contains('open') ? 'hidden' : '';
+  };
+
+  // Close sidebar on nav click (mobile)
+  sidebar.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      if (window.innerWidth <= 900) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  // ── Scroll spy with IntersectionObserver ──
+  const navLinks = document.querySelectorAll('#sidebarNav a');
+  const sections = [];
+  navLinks.forEach(function(link) {
+    var href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      var el = document.getElementById(href.slice(1));
+      if (el) sections.push({ el: el, link: link });
+    }
+  });
+
+  var currentActive = null;
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var match = sections.find(function(s) { return s.el === entry.target; });
+        if (match) {
+          if (currentActive) currentActive.classList.remove('active');
+          match.link.classList.add('active');
+          currentActive = match.link;
+        }
+      }
+    });
+  }, {
+    rootMargin: '-20% 0px -60% 0px',
+    threshold: 0
+  });
+
+  sections.forEach(function(s) { observer.observe(s.el); });
+
+  // ── Fade-in on scroll ──
+  var fadeEls = document.querySelectorAll('.fade-in');
+  var fadeObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    rootMargin: '0px 0px -60px 0px',
+    threshold: 0.1
+  });
+
+  fadeEls.forEach(function(el) { fadeObserver.observe(el); });
+
+  // ── Copy prompt ──
+  window.copyPrompt = function(btn) {
+    var card = btn.closest('.prompt-card');
+    var promptEl = card.querySelector('.prompt-text');
+    var text = promptEl.getAttribute('data-prompt') || promptEl.textContent;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showCopied(btn);
+      }).catch(function() {
+        fallbackCopy(text, btn);
+      });
+    } else {
+      fallbackCopy(text, btn);
+    }
+  };
+
+  function fallbackCopy(text, btn) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showCopied(btn); }
+    catch(e) { /* silent */ }
+    document.body.removeChild(ta);
+  }
+
+  function showCopied(btn) {
+    btn.classList.add('copied');
+    var original = btn.innerHTML;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><polyline points="20 6 9 17 4 12"/></svg> 已复制';
+    setTimeout(function() {
+      btn.classList.remove('copied');
+      btn.innerHTML = original;
+    }, 2000);
+  }
+
+})();
+</script>
+
+</body>
+</html>
